@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-14T04:38:03+00:00",
+  "scope": "Replay on the 12 benign stress probes. Counts refer to one run per model at threshold 0.5.",
+  "threshold": 0.5,
+  "files": 12,
+  "fixture_sha256": {
+    "cleanup_cron.php": "b84eaf98ccbbc84010fe3594b735bdec0c038c8ebdca5bbdbcc8d2caf25474df",
+    "contact_form.php": "cc2d7d325ca455229cb2309cae30c5c67239cec341765cb54585f64ec9ff5e6e",
+    "download.php": "4a9c186eb0df5ee5659c20821b1f5e7d4851f23277f032d33014331725bcd9c1",
+    "export_csv.php": "0b7242b4b6cd99dc6e96c8851e34ce14f7ccdf49f66aedad27865af796fdb751",
+    "guestbook.php": "8b65627888337c4cd6129a4715badc7269439dca2a3bcb7cd0c48d5316c58e58",
+    "hello.php": "4f2cebaf55ba35a4c4476413ee2b2404c284e18e9eaf4d1a6e4c96045085a9ec",
+    "image_upload.php": "82f6a54782cda42462c4708adcdd40a945db0860546339ed5771b1a477fdf71b",
+    "json_api.php": "aa7ec6341e4ab09e87d0fc50ed1e9adb2542f4293b6988411c981c367354c276",
+    "login.php": "e2a55b68006e4ac268e641aef751f1118c6460e89c0af92f9446e99934c4f17a",
+    "ping_tool.php": "3cb6bde358df5f3afefa08498d11793fa75d159528b6007ea8a48dfe05988721",
+    "router.php": "4e6fef21a0a4db5053371f9dd6ab764fe7c161c073542804c4bab72ed46b59c0",
+    "template_render.php": "ee8fa194dacc97d235c896d28ea4840ec0350bd2805c17a15abb09254ceefe98"
+  },
+  "gat": {
+    "entrypoint": "src/detect.py",
+    "device": "cpu",
+    "image_id": "sha256:b7c1f11814096c7b695133242618020a6182024759c319ba321fbeeb9f31b2f2",
+    "model_sha256": {
+      "fasttext.kv": "fa850efd1227e5cf575399669556621e477a53c32b86c4d8352b734dff619eb2",
+      "fasttext.kv.vectors_ngrams.npy": "c187ad04b42e59e1c1d200606295ef4158a92f1d17c705430801a4f8715945bc",
+      "fasttext.kv.vectors_vocab.npy": "6dda82e260fc773dbff66940dbb36e4080ce0021ef236149c390dd41f7d8149c",
+      "gat.pt": "7860ecf281f46af124acd37e2bab8c910fbc9ce8fbd906b4e5de2e31a86e44c4"
+    },
+    "flagged": 10,
+    "verdicts_match": true,
+    "statement_counts_match": true,
+    "maximum_printed_probability_difference": 0.0,
+    "reference": "evaluation/v2/results/probe_benign.txt",
+    "sha256": "b0850f6d93c2bd17b36f41919041a7a56bbaf5392258d1cc9689a39905e084ce",
+    "scores": {
+      "cleanup_cron.php": {
+        "flagged": true,
+        "printed_probability": 0.511,
+        "statements": 8
+      },
+      "contact_form.php": {
+        "flagged": true,
+        "printed_probability": 1.0,
+        "statements": 17
+      },
+      "download.php": {
+        "flagged": true,
+        "printed_probability": 0.999,
+        "statements": 9
+      },
+      "export_csv.php": {
+        "flagged": true,
+        "printed_probability": 0.998,
+        "statements": 11
+      },
+      "guestbook.php": {
+        "flagged": true,
+        "printed_probability": 1.0,
+        "statements": 9
+      },
+      "hello.php": {
+        "flagged": false,
+        "printed_probability": 0.13,
+        "statements": 2
+      },
+      "image_upload.php": {
+        "flagged": true,
+        "printed_probability": 1.0,
+        "statements": 9
+      },
+      "json_api.php": {
+        "flagged": false,
+        "printed_probability": 0.407,
+        "statements": 16
+      },
+      "login.php": {
+        "flagged": true,
+        "printed_probability": 0.61,
+        "statements": 11
+      },
+      "ping_tool.php": {
+        "flagged": true,
+        "printed_probability": 1.0,
+        "statements": 5
+      },
+      "router.php": {
+        "flagged": true,
+        "printed_probability": 1.0,
+        "statements": 5
+      },
+      "template_render.php": {
+        "flagged": true,
+        "printed_probability": 0.988,
+        "statements": 5
+      }
+    }
+  },
+  "tfidf_lr": {
+    "entrypoint": "src/probe.py",
+    "split": "clean_group",
+    "seed": 0,
+    "device": "cpu",
+    "image_id": "sha256:06d931718e7faa0ec89c5c1f0a4ccc878b05dafd231d666ffcc54d630c2bebd3",
+    "flagged": 7,
+    "verdicts_match": true,
+    "maximum_saved_probability_difference": 0.0,
+    "reference": "evaluation/v2/results/probe_tfidf.json",
+    "sha256": "fc49c17b2e0b44e6ab767d867e4fe9c97cf05edf06dd0c5b3037cc3b587e0747",
+    "scores": {
+      "cleanup_cron.php": 0.5366,
+      "contact_form.php": 0.7995,
+      "download.php": 0.439,
+      "export_csv.php": 0.6308,
+      "guestbook.php": 0.9439,
+      "hello.php": 0.9287,
+      "image_upload.php": 0.3247,
+      "json_api.php": 0.4983,
+      "login.php": 0.6947,
+      "ping_tool.php": 0.7215,
+      "router.php": 0.2167,
+      "template_render.php": 0.2641
+    }
+  }
+}

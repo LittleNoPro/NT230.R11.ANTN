@@ -15,6 +15,16 @@ The [human labels](../data/audit/human_labels.csv) give the consensus verdict fo
 The reviewer sheets in this checkout are blank templates. Each published label represents two matching
 submitted verdicts.
 
+The three completed originals are preserved byte-for-byte in the private handover, with 100 verdicts per
+reviewer. The [verification record](../results/audit_verification.json) gives the SHA-256 of each original,
+the pairwise counts and the result of rescoring the original sheets against the v1 key.
+
+Cohen’s κ is `(p_o − p_e) / (1 − p_e)`, where `p_o` is observed agreement and `p_e` is expected agreement
+from the two reviewers’ label frequencies. Each pair agreed on 50/50 shared files, so `p_o = 1.00` and κ is
+1.00 for every pair. The expected agreements were 0.5032 (Tu–Vu), 0.5800 (Tu–Duc) and 0.5128 (Vu–Duc).
+Those agreements compare the reviewers with each other. The four source-label disagreements compare their
+consensus with the source labels.
+
 An automated assistant must not fill named reviewers' sheets or present automated labels as independent human
 decisions. `sample` refuses to overwrite existing sheets. `score` rejects incomplete sheets before opening the key.
 

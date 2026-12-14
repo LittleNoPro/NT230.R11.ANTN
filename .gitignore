@@ -21,6 +21,7 @@ report/*.snm
 report/*.vrb
 report/*.bbl
 report/*.blg
+report/*.fls
 
 # Paper PDF (copyrighted): keep locally, cite by DOI
 GlareShell.pdf

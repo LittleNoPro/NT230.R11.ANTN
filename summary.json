@@ -1,0 +1,358 @@
+{
+  "classifier_evidence": "corrected v2",
+  "checked_runs": 346,
+  "checked_splits": 40,
+  "main_seed_interval": "mean and 95% Student-t half-width over five seeds",
+  "random_f1": {
+    "gcn": [
+      0.9787357499259739,
+      0.006647847819445529
+    ],
+    "gin": [
+      0.9814575070330054,
+      0.0027731669907066787
+    ],
+    "gat": [
+      0.98041595363543,
+      0.0014718792458310414
+    ]
+  },
+  "clean_f1": {
+    "gat": [
+      0.9654854633377958,
+      0.008772805411368463
+    ],
+    "tfidf_lr": [
+      0.991579511562063,
+      0.007117339811910585
+    ]
+  },
+  "random_test_webshell_cluster_overlap": [
+    0.7690322580645161,
+    0.05780787833131771
+  ],
+  "cross_source": {
+    "test_webshells": 20,
+    "gat_fpr": [
+      0.014012318521777386,
+      0.006778027326102535
+    ],
+    "gat_recall": [
+      0.63,
+      0.03400436903291288
+    ],
+    "oracle_recall_at_0_1_percent_fpr": {
+      "gat": [
+        0.14,
+        0.17227388825756715
+      ],
+      "tfidf_lr": [
+        0.6899999999999998,
+        0.027764451051977952
+      ]
+    }
+  },
+  "benign_probes": {
+    "threshold": 0.5,
+    "files": 12,
+    "gat_flags": 10,
+    "tfidf_lr_flags": 7,
+    "recheck": "results/probe_recheck.json"
+  },
+  "matched_gat_extra_benign": {
+    "base": {
+      "all benign files: FPR": [
+        0.025136186770428014,
+        0.002454986366487751
+      ],
+      "all webshells: recall": [
+        0.9324174528301887,
+        0.01588697466312754
+      ],
+      "clean test: webshell recall": [
+        0.9519373601789709,
+        0.018640117622085204
+      ],
+      "clean test: FPR": [
+        0.0048216007714561235,
+        0.00423331259925306
+      ],
+      "unseen large projects (\\xs): FPR": [
+        0.014518257809062912,
+        0.002229427062634008
+      ],
+      "20 novel webshells: recall": [
+        0.64,
+        0.02776445105197801
+      ],
+      "unseen small app OPNsense core: FPR": [
+        0.05934861278648975,
+        0.012369203817345617
+      ],
+      "unseen small app osTicket: FPR": [
+        0.07727272727272727,
+        0.01615128499752785
+      ],
+      "unseen small app MyBB: FPR": [
+        0.03961165048543689,
+        0.02133426773648815
+      ],
+      "12 benign probe scripts: flagged": [
+        10.0,
+        0.0
+      ],
+      "Tiny File Manager: $p$(webshell)": [
+        0.994420325756073,
+        0.009121857647140902
+      ]
+    },
+    "augmented": {
+      "all benign files: FPR": [
+        0.010863813229571983,
+        0.0016449403426040678
+      ],
+      "all webshells: recall": [
+        0.9104992138364778,
+        0.01846675162993034
+      ],
+      "clean test: webshell recall": [
+        0.9392438478747204,
+        0.020828236106814696
+      ],
+      "clean test: FPR": [
+        0.0028929604628736743,
+        0.0016933250397012237
+      ],
+      "unseen large projects (\\xs): FPR": [
+        0.00842498900131984,
+        0.0018764874187400516
+      ],
+      "20 novel webshells: recall": [
+        0.4800000000000001,
+        0.0941538344174221
+      ],
+      "unseen small app OPNsense core: FPR": [
+        0.021230398069963814,
+        0.005663926086142192
+      ],
+      "unseen small app osTicket: FPR": [
+        0.021407624633431085,
+        0.008524904359939842
+      ],
+      "unseen small app MyBB: FPR": [
+        0.007766990291262136,
+        0.006378901264367605
+      ],
+      "12 benign probe scripts: flagged": [
+        8.2,
+        1.6189317847087064
+      ],
+      "Tiny File Manager: $p$(webshell)": [
+        0.8440938711166381,
+        0.10489408936517218
+      ]
+    }
+  },
+  "label_audit": {
+    "corpus": "historical v1",
+    "files": 150,
+    "decisions": 300,
+    "pairs": {
+      "Tu-Vu": {
+        "n": 50,
+        "kappa": 1.0
+      },
+      "Tu-Duc": {
+        "n": 50,
+        "kappa": 1.0
+      },
+      "Vu-Duc": {
+        "n": 50,
+        "kappa": 1.0
+      }
+    },
+    "source_label_disagreements": 4,
+    "strata": {
+      "fn": {
+        "n": 25,
+        "decided": 25,
+        "unsure": 0,
+        "disagree": 0,
+        "label_wrong": 3,
+        "ci": [
+          0.04166741357068093,
+          0.2995619218337349
+        ]
+      },
+      "fp": {
+        "n": 25,
+        "decided": 25,
+        "unsure": 0,
+        "disagree": 0,
+        "label_wrong": 0,
+        "ci": [
+          0.0,
+          0.13319649395317873
+        ]
+      },
+      "risky": {
+        "n": 25,
+        "decided": 25,
+        "unsure": 0,
+        "disagree": 0,
+        "label_wrong": 0,
+        "ci": [
+          0.0,
+          0.13319649395317873
+        ]
+      },
+      "ws": {
+        "n": 50,
+        "decided": 50,
+        "unsure": 0,
+        "disagree": 0,
+        "label_wrong": 1,
+        "ci": [
+          0.0035391680889764604,
+          0.10495686471836953
+        ]
+      },
+      "bn": {
+        "n": 25,
+        "decided": 25,
+        "unsure": 0,
+        "disagree": 0,
+        "label_wrong": 0,
+        "ci": [
+          0.0,
+          0.13319649395317873
+        ]
+      }
+    }
+  },
+  "gat_error_events": {
+    "paper_random": {
+      "n": {
+        "FN": 48,
+        "FP": 12
+      },
+      "tags": {
+        "FN": {
+          "no request input in ICFG": 42,
+          "no risky built-in call": 34,
+          "empty ICFG": 33,
+          "parse error (recovered)": 31,
+          "no risky built-in call (dynamic call $f())": 5,
+          "tiny ICFG (<5 statements)": 4,
+          "no tag": 3
+        },
+        "FP": {
+          "no tag": 5,
+          "tiny ICFG (<5 statements)": 3,
+          "benign reads request input": 2,
+          "benign uses callback/eval-like call": 2
+        }
+      },
+      "sources": {
+        "FN": {
+          "unknown": 32,
+          "bartblaze__PHP-backdoors": 6,
+          "tennc__webshell": 4,
+          "xl7dev__WebShell": 4,
+          "JohnTroony__php-webshells": 2
+        },
+        "FP": {
+          "doorgets__CMS": 6,
+          "WordPress__WordPress": 4,
+          "drupal__drupal": 2
+        }
+      }
+    },
+    "clean_group": {
+      "n": {
+        "FN": 84,
+        "FP": 17
+      },
+      "tags": {
+        "FN": {
+          "no risky built-in call": 42,
+          "no request input in ICFG": 36,
+          "tiny ICFG (<5 statements)": 23,
+          "parse error (recovered)": 19,
+          "empty ICFG": 17,
+          "no tag": 17,
+          "ICFG truncated at 2000 nodes": 5,
+          "no risky built-in call (dynamic call $f())": 4,
+          "encoded payload string": 4,
+          "extractor crash": 2
+        },
+        "FP": {
+          "tiny ICFG (<5 statements)": 7,
+          "benign reads request input": 6,
+          "no tag": 3,
+          "benign uses callback/eval-like call": 3,
+          "ICFG truncated at 2000 nodes": 1
+        }
+      },
+      "sources": {
+        "FN": {
+          "unknown": 71,
+          "bartblaze__PHP-backdoors": 4,
+          "tennc__webshell": 4,
+          "JohnTroony__php-webshells": 3,
+          "xl7dev__WebShell": 2
+        },
+        "FP": {
+          "doorgets__CMS": 9,
+          "WordPress__WordPress": 4,
+          "drupal__drupal": 3,
+          "PHPMailer__PHPMailer": 1
+        }
+      }
+    },
+    "cross_source": {
+      "n": {
+        "FN": 37,
+        "FP": 637
+      },
+      "tags": {
+        "FN": {
+          "no request input in ICFG": 36,
+          "no risky built-in call": 27,
+          "parse error (recovered)": 20,
+          "empty ICFG": 15,
+          "no risky built-in call (dynamic call $f())": 4,
+          "tiny ICFG (<5 statements)": 1
+        },
+        "FP": {
+          "no tag": 306,
+          "tiny ICFG (<5 statements)": 130,
+          "benign reads request input": 127,
+          "benign uses callback/eval-like call": 93,
+          "benign uses critical call": 18,
+          "ICFG truncated at 2000 nodes": 1
+        }
+      },
+      "sources": {
+        "FN": {
+          "xl7dev__WebShell": 32,
+          "BlackArch__webshells": 5
+        },
+        "FP": {
+          "joomla__joomla-cms": 265,
+          "matomo-org__matomo": 156,
+          "laravel__framework": 130,
+          "phpmyadmin__phpmyadmin": 86
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "v2_summary": "de04678932604253e6559bcfcd17e123513691364a4450f8f6635cc492b8581c",
+    "v2_gat_probes": "b0850f6d93c2bd17b36f41919041a7a56bbaf5392258d1cc9689a39905e084ce",
+    "v2_tfidf_probes": "fc49c17b2e0b44e6ab767d867e4fe9c97cf05edf06dd0c5b3037cc3b587e0747",
+    "probe_recheck": "d752c9b3c206f270013b30f25372790e79ef31782e2f50bc384236c1d4119242",
+    "v1_audit": "cdf2c078d5d5687baca688b6854e831aaff289ac138bc7923a680ce1f223ac53",
+    "v1_audit_verification": "ac57a21764d5dafda5e5bdfd8feba5117fcc2d6c1ac395c9ee953f7280a68f70"
+  }
+}

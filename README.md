@@ -15,6 +15,7 @@ The corrected v2 evaluation is complete. **346 runs and 40 splits passed validat
 Reports: [main PDF](report/main.pdf), [extended PDF](report/extended.pdf), [12-slide presentation](report/slides.pdf).
 Documentation: [data card](docs/DATA_CARD.md), [label guide](docs/LABEL_GUIDE.md),
 [schemas](docs/SCHEMA.md), [construct study](docs/CONSTRUCT_CASES.md).
+The [submission summary](summary.json) and the report tables draw from the same verified inputs.
 
 <!-- V2_RESULTS -->
 ## Measured v2 results
@@ -30,18 +31,19 @@ Five seeds, mean ± 95% seed interval unless shown as means. These are static co
 | GAT FPR on unseen benign projects | 1.40% ± 0.68% |
 | GAT recall on 20 novel source-labelled webshells | 0.630 ± 0.034 |
 | GAT / LR recall at 0.1% test-ROC FPR budget | 0.140 / 0.690 (oracle thresholds) |
-| GAT benign-probe flags | 10 / 12 |
+| GAT / TF-IDF+LR benign-probe flags | 10 / 12 and 7 / 12 |
 | Matched extra-benign training: GAT pooled FPR | 2.51% → 1.09% |
 | Matched extra-benign training: all-webshell recall | 0.932 → 0.910 |
 | Matched extra-benign training: novel-webshell recall | 0.640 → 0.480 |
-| Original construct artifact | 22 benign fixtures, 11 pairs, CC0; no detection-accuracy claim |
+| Original construct artifact | 22 benign fixtures, 11 pairs, CC0 |
 <!-- /V2_RESULTS -->
 
 ## Evidence versions and limits
 
 - Root data/ and results/ retain **historical v1** inputs and predictions. Their 390 sealed hashes verify
   346 saved runs and 40 splits. V1 used an over-aggressive byte whitespace hash and incomplete LSH comparisons.
-  Its protocol status is itself historical sealed evidence.
+  `results/summary.json` is the historical v1 analysis. The top-level [summary.json](summary.json)
+  indexes the submitted v2 classifier results and the historical v1 audit.
 - Corrected checked evidence belongs under **evaluation/v2/**. Full private intermediates and weights are under
   reproductions/v2/. Never pair new splits with old predictions.
 - V2 lexical hashes preserve strings/comments; all eligible LSH bucket pairs and lexical equivalences share one
@@ -50,7 +52,7 @@ Five seeds, mean ± 95% seed interval unless shown as means. These are static co
 - Classifier metrics use source-level proxy labels. In the historical v1 audit, Cohen’s κ was 1.00 for all three reviewer pairs.
   The submitted verdicts differed from the source label for 3/25 sampled GAT false negatives and 1/50 randomly sampled
   source-labelled webshells. The other three strata had 0/25 each. These counts describe the sampled v1 strata.
-  [Human labels by audit ID](data/audit/human_labels.csv) · [Audit protocol and results](docs/AUDIT_PROTOCOL.md)
+  [Human labels by audit ID](data/audit/human_labels.csv) · [Audit protocol and original-sheet verification](docs/AUDIT_PROTOCOL.md)
 - Test-ROC alarm budgets are optimistic oracle bounds. Seed intervals and collection holdouts do not establish
   future-family or industrial-server effectiveness. No malware is executed or deployed.
 
@@ -91,11 +93,12 @@ matched base/aug test membership. Its scope limitations are retained in evaluati
 After the v2 evidence check passes, generate values and build the reports and slides:
 
     python3 report/render_metrics.py --evidence evaluation/v2
-    bash scripts/build_report.sh
-    (cd report && pdflatex -interaction=nonstopmode -halt-on-error slides && pdflatex -interaction=nonstopmode -halt-on-error slides)
+    bash report/build_submission.sh
 
 This requires TeX Live with IEEEtran/BibTeX, Beamer and Poppler. Metric and table generation uses standard-library Python,
-the sealed v2 evidence and `results/label_audit.json`. The report build checks unresolved warnings, captions before references,
+the sealed v2 evidence, the probe replay and the scored v1 audit. The renderer checks the README result block
+and regenerates the top-level summary and all report values. Use `--update-readme` to refresh the generated
+README block when updating inputs. The report build checks unresolved warnings, captions before references,
 page bounds and balanced final main-report columns. Visual review complements these checks.
 
 To recompute analyses from saved predictions, use Python 3.11 with the pinned NumPy/pandas/SciPy/matplotlib/
@@ -167,9 +170,11 @@ The detector parses input and prints scores/risk statements. It never executes o
 Listed risky statements are capability indicators, not a causal explanation or proof of malicious intent.
 The handwritten probes and PHP-Construct-22 are stress/representation studies, not representative deployment-FPR samples.
 
-The copied trained checkpoint also passed a CPU-only portability check on all 12 probes: verdicts, statement
-counts and printed probabilities match the VPS output. See [demo validation](results/demo_validation.json).
-This checks model portability, not detection accuracy on a representative population.
+The final Docker replay used the checked GAT checkpoint with `src/detect.py` and fitted the seed-0 grouped
+TF-IDF+LR baseline with `src/probe.py`. Both commands used the same 12 probes and threshold 0.5.
+Each replay reproduced every corresponding published verdict. GAT statement counts and printed probabilities
+also matched. The replay record includes the two image IDs, file hashes and per-probe scores.
+[Docker replay record](results/probe_recheck.json)
 
 The training image can run the same demo without GPU access:
 

@@ -148,14 +148,15 @@ FPR uses each seed's clean benign test fold.}\label{tab:loo}
 
 \paragraph{Legitimate standalone probes}
 The separate demo GAT run has clean-test F1 \result{demo_f1} and flags \result{demo_probes_flagged}
-of 12 original benign scripts. The seed-0 lexical baseline flags \result{lr_probes_flagged}.
-\Cref{tab:probe} shows each observed probability/verdict. The demo retrains FastText; parallel embedding
-training can vary numerically despite the same seed, so its checked predictions are separate from
-\texttt{clean\_gat\_s0}. The probes test confusable functionality and source style; twelve handwritten files
-are not a representative deployment-FPR sample. Their scores are not calibrated for arbitrary new source populations.
+of \result{benign_probe_count} benign scripts. The seed-0 lexical baseline flags \result{lr_probes_flagged}
+of the same \result{benign_probe_count} scripts at the same threshold of 0.5.
+The final Docker replay used the published GAT checkpoint and refitted the lexical baseline. Both reproduced
+their published per-file verdicts (\Cref{tab:probe}). The demo retrains FastText, so its predictions belong to
+\texttt{final\_demo\_gat} and numerical variation is possible with retraining. The handwritten probes stress
+confusable functionality and source style. A representative deployment FPR requires its own benign population.
 
 \begin{table*}[!t]\centering\footnotesize
-\caption{V2 benign-probe probabilities. Bold: flagged. GAT display is rounded to three decimals;
+\caption{V2 benign-probe probabilities. Bold values identify flagged files at threshold 0.5. GAT display is rounded to three decimals;
 the retained verdict determines the flag.}\label{tab:probe}
 \input{generated/probes.tex}
 \end{table*}
@@ -204,23 +205,32 @@ Public webshell collections can also include ordinary helpers. The cases in \Cre
 possible errors using source/sample IDs, scores, graph sizes and flags. The review of source labels covers
 the separate v1 sample in \Cref{tab:auditvone}.
 
-\paragraph{Static inspection of the illustrative cases}
-The large legacy sample \texttt{068cde77e351} contains shell/administration text and occurrences of
-\texttt{eval}/\texttt{system}, but a collecting-parser check reports 24 syntax diagnostics and no AST.
-Its retained ICFG has no nodes: visible raw-text capabilities therefore do not reach the graph representation.
-This is a parsing observation, not evidence that the damaged source executes successfully.
+\paragraph{False positives and dynamic PHP}
+The Laravel fixture \texttt{c9b3fa1dada1} is a 28-byte malformed error view. After pruning inline text,
+one unresolved variable-call node with risk 0 remains. GAT flags it despite the absent API risk signal.
+The benign dynamic-call fixture likewise retains an unresolved target. With only the ICFG, call targets and
+authorisation can be ambiguous. The observed score alone leaves the learned cause open.
 
-The Laravel case \texttt{c9b3fa1dada1} is a 28-byte malformed-error-view test fixture: inline text plus a
-variable function call. Pruning removes the text; normalisation leaves one unresolved, risk-0 call node.
-The source-labelled benign file is still flagged. This demonstrates a false positive outside the risk lists;
-it does not identify which learned feature caused the decision, and a saturated score is not calibrated confidence.
+\paragraph{False negatives and source labels}
+The xl7dev case \texttt{4fd9cb8f4b32} is a MySQL wrapper with configuration and error-helper includes.
+Its ICFG has 45 nodes and 62 edges with no flagged API or direct request-read token. Its low score yields a
+false negative under the collection label. The role of the file in its kit remains uncertain.
 
-The xl7dev case \texttt{4fd9cb8f4b32} implements a MySQL connection/query/result wrapper with configuration
-and error-helper includes. This file has no direct request-read token; its graph has 45 nodes, 62 edges and
-no listed risky API. A collection-level webshell label can cover such supporting code. We retain that label
-and its measured false negative rather than asserting benignness from the wrapper alone.
-Safe inspection metadata is in \texttt{report/generated/corpus\_case\_review.json}; raw sources remain private.
-We selected these three cases to illustrate specific v2 error types.
+\paragraph{Obfuscation and encoded data}
+In the clean split, \result{clean_gat_fn_encoded} of \result{clean_gat_fn} false-negative events carry the
+long encoded-looking string tag. \result{clean_gat_fn_dynamic} carry the tag for a variable
+call pattern with no flagged API. The benign encoding fixture retains an opaque literal, and its risk stays
+zero. These observations describe loss of visibility and potential ambiguity. The string pattern alone leaves
+the content and intent undetermined.
+
+\paragraph{Graph extraction failure}
+For \texttt{068cde77e351}, the parser reports 24 diagnostics and returns no AST. The ICFG has zero nodes, so
+visible API names from the source are absent from the model input. In the clean split,
+\result{clean_gat_fn_failure} false-negative events are tagged as extractor failures with missing graph features,
+\result{clean_gat_fn_empty} as empty ICFGs and \result{clean_gat_fn_truncated} as truncated ICFGs.
+An empty graph gives the GNN a placeholder node. Truncation keeps only the retained portion of the graph.
+These counts are overlapping run-file events. Static case metadata is in
+\texttt{report/generated/corpus\_case\_review.json}.
 
 \begin{table*}[!t]\centering\footnotesize
 \caption{Illustrative seed-0 GAT errors selected by recorded extractor flags and score. Labels are source proxies;

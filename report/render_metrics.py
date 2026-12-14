@@ -37,7 +37,7 @@ def table(name, header, records, spec):
     (OUT / name).write_text("\n".join(content) + "\n")
 
 
-def generate(evidence):
+def generate(evidence, update_readme=False):
     evidence = evidence.resolve()
     data, results = evidence / "data", evidence / "results"
     check = read(results / "evaluation_check.json")
@@ -78,10 +78,17 @@ def generate(evidence):
     number("main_samples", len(kept))
     number("sources", 24)
     audit = read(ROOT / "results/label_audit.json")
+    audit_check = read(ROOT / "results/audit_verification.json")
     strata, pairs = audit["strata"], audit["pairs"]
     number("audit_files", sum(item["n"] for item in strata.values()))
     number("audit_decisions", 2 * sum(pair["n"] for pair in pairs.values()))
     number("audit_source_disagreements", sum(item["label_wrong"] for item in strata.values()))
+    if (str(audit_check["files"]) != values["audit_files"]
+            or str(audit_check["decisions"]) != values["audit_decisions"]
+            or not audit_check["rescored_aggregate_matches"]
+            or not audit_check["matches_published_consensus"]
+            or any(audit_check["pairs"][name]["kappa"] != pair["kappa"] for name, pair in pairs.items())):
+        raise ValueError("Audit verification differs from the historical v1 score")
     kappas = [pair["kappa"] for pair in pairs.values()]
     values["audit_kappa"] = f"{min(kappas):.2f}"
     if min(kappas) != max(kappas):
@@ -219,8 +226,21 @@ def generate(evidence):
     text_probs = read(results / "probe_tfidf.json")
     if probabilities.keys() != text_probs.keys():
         raise ValueError("GAT and text probe files differ")
+    probe_check = read(ROOT / "results/probe_recheck.json")
+    if (probe_check["status"] != "passed" or probe_check["threshold"] != .5
+            or probe_check["files"] != len(flagged)
+            or probe_check["gat"]["scores"].keys() != flagged.keys()
+            or any(record["flagged"] != flagged[name] for name, record in probe_check["gat"]["scores"].items())
+            or probe_check["tfidf_lr"]["scores"] != text_probs):
+        raise ValueError("Benign probe recheck differs from the retained v2 results")
+    number("benign_probe_count", len(flagged))
     number("demo_probes_flagged", sum(flagged.values()))
     number("lr_probes_flagged", sum(p >= .5 for p in text_probs.values()))
+    clean_errors = summary["errors"]["clean_group"]
+    number("clean_gat_fn", clean_errors["n"]["FN"])
+    for key, tag in (("encoded", "encoded payload string"), ("dynamic", "no risky built-in call (dynamic call $f())"),
+                     ("empty", "empty ICFG"), ("failure", "extractor crash"), ("truncated", "ICFG truncated at 2000 nodes")):
+        number(f"clean_gat_fn_{key}", clean_errors["tags"]["FN"].get(tag, 0))
     descriptions = {"hello.php": "escaped greeting", "contact_form.php": "validated contact form",
                     "download.php": "whitelisted download", "export_csv.php": "PDO query to CSV",
                     "guestbook.php": "append-only guestbook", "image_upload.php": "MIME/size-checked upload",
@@ -345,10 +365,86 @@ def generate(evidence):
     output += [rf"\expandafter\def\csname result@{key}\endcsname{{{value}}}" for key, value in sorted(values.items())]
     (OUT / "metrics.tex").write_text("\n".join(output) + "\n")
     (OUT / "metrics.json").write_text(json.dumps(values, indent=2) + "\n")
+    sources = {"v2_summary": results / "summary.json", "v2_gat_probes": results / "probe_benign.txt",
+               "v2_tfidf_probes": results / "probe_tfidf.json", "probe_recheck": ROOT / "results/probe_recheck.json",
+               "v1_audit": ROOT / "results/label_audit.json", "v1_audit_verification": ROOT / "results/audit_verification.json"}
+    submission_summary = {
+        "classifier_evidence": "corrected v2",
+        "checked_runs": check["checked_runs"],
+        "checked_splits": check["checked_splits"],
+        "main_seed_interval": "mean and 95% Student-t half-width over five seeds",
+        "random_f1": {model: summary["table4"][model]["f1"] for model in ("gcn", "gin", "gat")},
+        "clean_f1": {model: summary["protocols"][key]["clean_group"]["f1"] for model, key in
+                     (("gat", "GlareShell GAT"), ("tfidf_lr", "TF-IDF + LR"))},
+        "random_test_webshell_cluster_overlap": summary["leakage_paper_random"]["webshell"],
+        "cross_source": {
+            "test_webshells": int(values["cross_source_test_webshell"]),
+            "gat_fpr": summary["protocols"]["GlareShell GAT"]["cross_source"]["agg"]["fpr"],
+            "gat_recall": summary["protocols"]["GlareShell GAT"]["cross_source"]["agg"]["recall"],
+            "oracle_recall_at_0_1_percent_fpr": {model: summary["operating_points"][key]["cross_source"]["recall_fpr01"]
+                                                 for model, key in (("gat", "GlareShell GAT"), ("tfidf_lr", "TF-IDF + LR"))},
+        },
+        "benign_probes": {"threshold": 0.5, "files": len(flagged), "gat_flags": sum(flagged.values()),
+                          "tfidf_lr_flags": sum(p >= .5 for p in text_probs.values()), "recheck": "results/probe_recheck.json"},
+        "matched_gat_extra_benign": {"base": hard_summary["results"]["GAT"]["base"],
+                                     "augmented": hard_summary["results"]["GAT"]["aug"]},
+        "label_audit": {"corpus": "historical v1", "files": audit_check["files"], "decisions": audit_check["decisions"],
+                        "pairs": pairs, "source_label_disagreements": sum(item["label_wrong"] for item in strata.values()),
+                        "strata": strata},
+        "gat_error_events": summary["errors"],
+        "input_sha256": {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in sources.items()},
+    }
+    (ROOT / "summary.json").write_text(json.dumps(submission_summary, indent=2) + "\n")
+    sync_readme(values, update_readme)
     print(f"Generated {len(values)} report values and nine tables from {evidence} and the v1 audit")
+
+
+def sync_readme(values, update):
+    def percent(key):
+        return values[key].replace(r"\%", "%")
+
+    def with_interval(key):
+        return f"{percent(key)} ± {percent(key + '_ci')}"
+
+    random_f1 = " / ".join(values[f"table4_{model}_f1"] for model in ("gcn", "gin", "gat"))
+    rows = (
+        ("GCN / GIN / GAT random F1", random_f1),
+        ("GAT clean F1", with_interval("gat_clean_f1")),
+        ("TF-IDF+LR clean F1", with_interval("lr_clean_f1")),
+        ("Random test webshells sharing a training component", with_interval("leakage_webshell")),
+        ("GAT FPR on unseen benign projects", with_interval("gat_cross_fpr_percent")),
+        (f"GAT recall on {values['cross_source_test_webshell']} novel source-labelled webshells", with_interval("gat_cross_recall")),
+        ("GAT / LR recall at 0.1% test-ROC FPR budget",
+         f"{values['gat_cross_source_recall_fpr01']} / {values['lr_cross_source_recall_fpr01']} (oracle thresholds)"),
+        ("GAT / TF-IDF+LR benign-probe flags",
+         f"{values['demo_probes_flagged']} / {values['benign_probe_count']} and {values['lr_probes_flagged']} / {values['benign_probe_count']}"),
+        ("Matched extra-benign training: GAT pooled FPR", f"{percent('hard_gat_base_fpr')} → {percent('hard_gat_aug_fpr')}"),
+        ("Matched extra-benign training: all-webshell recall", f"{values['hard_gat_base_recall']} → {values['hard_gat_aug_recall']}"),
+        ("Matched extra-benign training: novel-webshell recall",
+         f"{values['hard_gat_base_novel_recall']} → {values['hard_gat_aug_novel_recall']}"),
+        ("Original construct artifact", "22 benign fixtures, 11 pairs, CC0"),
+    )
+    start, end = "<!-- V2_RESULTS -->", "<!-- /V2_RESULTS -->"
+    path = ROOT / "README.md"
+    text = path.read_text()
+    prefix, separator, rest = text.partition(start)
+    _, end_separator, suffix = rest.partition(end)
+    if not separator or not end_separator:
+        raise ValueError("README result block is missing")
+    section = ("\n## Measured v2 results\n\n"
+               "Five seeds, mean ± 95% seed interval unless shown as means. These are static corpus results.\n\n"
+               "| Measurement | Corrected v2 result |\n|---|---|\n")
+    section += "".join(f"| {name} | {value} |\n" for name, value in rows)
+    expected = prefix + start + section + end + suffix
+    if update and text != expected:
+        path.write_text(expected)
+    elif text != expected:
+        raise ValueError("README metrics are out of date. Run report/render_metrics.py --update-readme")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, default=ROOT / "evaluation/v2")
-    generate(parser.parse_args().evidence)
+    parser.add_argument("--update-readme", action="store_true", help="refresh the generated README result block")
+    args = parser.parse_args()
+    generate(args.evidence, update_readme=args.update_readme)

@@ -1,0 +1,38 @@
+{
+  "corpus": "historical v1",
+  "verified_at_utc": "2026-12-14T04:36:01+00:00",
+  "files": 150,
+  "decisions": 300,
+  "originals_sha256": {
+    "sheet_Tu.csv": "ebeeac24fd10d9cd955e4cabcb40817d430fd0dbc99bc3369da5b664f6b44291",
+    "sheet_Vu.csv": "580b3583375525a4a1ab579798f36c76f989d874b3b5b16c59e93288edee375a",
+    "sheet_Duc.csv": "3d8d9892394c4bbb539430d2a580b67d9b9ebd0883897901b51238b5ba2b44ee"
+  },
+  "pairs": {
+    "Tu-Vu": {
+      "n": 50,
+      "agreements": 50,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.5032,
+      "kappa": 1.0
+    },
+    "Tu-Duc": {
+      "n": 50,
+      "agreements": 50,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.58,
+      "kappa": 1.0
+    },
+    "Vu-Duc": {
+      "n": 50,
+      "agreements": 50,
+      "observed_agreement": 1.0,
+      "expected_agreement": 0.5128,
+      "kappa": 1.0
+    }
+  },
+  "matches_published_consensus": true,
+  "rescored_aggregate_matches": true,
+  "original_sheets": "Three unchanged completed CSVs retained in the private audit handover.",
+  "scope": "Verification covers file identity, assignment, agreement and scores from submitted sheets. Reviewer independence and blinding depend on how the review was conducted."
+}

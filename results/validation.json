@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "at_utc": "2026-12-14T04:11:12Z",
+  "at_utc": "2026-12-14T04:45:19+00:00",
   "initial_validation_at_utc": "2026-11-19T05:25:27.427128+00:00",
-  "scope": "Corrected v2 evaluation, v1 evidence integrity and scored audit, evaluated source fingerprints, rebuilt manuscript and slide checks, and previously measured CPU demo portability",
+  "scope": "Corrected v2 evidence integrity and submission metrics, Docker probe replay, independently rescored historical v1 audit sheets, and final PDF checks",
   "v2": {
     "checked_runs": 346,
     "checked_splits": 40,
@@ -26,7 +26,7 @@
   "reports": {
     "report/main.pdf": {
       "pages": 6,
-      "sha256": "53eb3b7fcf6bc4c936db265684e44b9591d135f7123a9511f771334d39f7d6f8",
+      "sha256": "310c2b118ea46d7217f0b263a00509961f9beb815990689e37de564cad37dbf7",
       "captions_before_references": true,
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false,
@@ -34,25 +34,25 @@
     },
     "report/extended.pdf": {
       "pages": 15,
-      "sha256": "5487074df06abc60853371f7fd6cf17c1fa33b1aaae3c229d5547b4198998931",
+      "sha256": "b3df9346744a40a608d1399383619a0acd9952c330d423e41830df913340b4d0",
       "captions_before_references": true,
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false
     },
     "report/slides.pdf": {
       "pages": 12,
-      "sha256": "dd9c5853ce41d2ce99c531e45e3dac3cbb36d8929edec2df21f601def408115a",
+      "sha256": "52c326007bcbf5684b25c79437ae40cb4613f20093ec2dcc2976e6276cb0a752",
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false
     }
   },
   "visual_review": {
     "status": "passed",
-    "method": "Contact-sheet review of all rebuilt pages and frames, with rendered text checks for the audit counts and intervals",
+    "method": "Reviewed all rendered pages and frames, inspected the reflowed final bibliography and appendix, and checked key metrics and audit counts in extracted text",
     "reviewed_pdf_sha256": {
-      "report/main.pdf": "53eb3b7fcf6bc4c936db265684e44b9591d135f7123a9511f771334d39f7d6f8",
-      "report/extended.pdf": "5487074df06abc60853371f7fd6cf17c1fa33b1aaae3c229d5547b4198998931",
-      "report/slides.pdf": "dd9c5853ce41d2ce99c531e45e3dac3cbb36d8929edec2df21f601def408115a"
+      "report/main.pdf": "310c2b118ea46d7217f0b263a00509961f9beb815990689e37de564cad37dbf7",
+      "report/extended.pdf": "b3df9346744a40a608d1399383619a0acd9952c330d423e41830df913340b4d0",
+      "report/slides.pdf": "52c326007bcbf5684b25c79437ae40cb4613f20093ec2dcc2976e6276cb0a752"
     }
   },
   "previous_visual_review": {
@@ -127,7 +127,66 @@
     "pairwise_kappa": 1.0,
     "source_label_disagreements": 4,
     "record": "results/label_audit.json",
+    "original_sheet_verification": "results/audit_verification.json",
     "scope": "Submitted verdicts on the five sampled v1 strata. Blinding and reviewer independence are procedural assumptions."
+  },
+  "submission_checks": {
+    "summary": "summary.json",
+    "probe_recheck": "results/probe_recheck.json",
+    "report_input_count": 48,
+    "fresh_build": true,
+    "unresolved_citations_or_references": false,
+    "bibliography_precedes_extended_appendices": true
+  },
+  "report_inputs_sha256": {
+      "evaluation/v2/results/figures/ablation.pdf": "0882c91afa431cd4209c2487333e2e66f8fc16a521cb3cabd8564a5a3435263a",
+      "evaluation/v2/results/figures/cluster_sizes.pdf": "424ee86ea381cc927ededca9ec3f689790c91fa9a9b60787daecc977fb0028e6",
+      "evaluation/v2/results/figures/confusion.pdf": "5608cee76f024cffadfbc4a569efca61980757e83b6e15751462411ce932b49c",
+      "evaluation/v2/results/figures/roc.pdf": "2116595cab71eeff697ac86a48ea5802e45261197a68a2bd2134ddbaabc2a277",
+      "evaluation/v2/results/figures/stmt_dist.pdf": "95d33616adb0a61c5db0f704d76ab91d354d4b4499fc63d632607c22fb72107d",
+      "evaluation/v2/results/figures/sweeps.pdf": "6450f50be803fb951676ef919cc3489e408442bc05bb3fccdfbfc3f48189ac02",
+      "evaluation/v2/results/tables/ablation.tex": "790024af8d4dc59b05f34798f8b3fe6c75015ca29fb0587937fc16490d1ef212",
+      "evaluation/v2/results/tables/dataset_funnel.tex": "50f1b6e76ad10be82b897ffb4156ca269cdd81b33cb7e5cecaa0ee7e1df025fd",
+      "evaluation/v2/results/tables/errors.tex": "69f55f1ef09ac962f6b817a31ec7e6ea913416c4999c35e1d6e2f4393d9f90a3",
+      "evaluation/v2/results/tables/extraction.tex": "bbe00ffb1e74a5739f14f0018ec967cc6d79533b019d3da768cb8ac68ccb9e92",
+      "evaluation/v2/results/tables/hard_benign.tex": "2ba2aabe99ec229ef590c167b1a5af3ce28fa5b361961f180eff8eb7e35ded13",
+      "evaluation/v2/results/tables/operating_points.tex": "02e08db6815bab61483d4c0a5a1cadc09d1c0777dd473c563ecca607be9778be",
+      "evaluation/v2/results/tables/origin_loo.tex": "ac1f85c9db7d0216e0d12a1bfaa2a6be3577cf11a308725ff80e2621122f863d",
+      "evaluation/v2/results/tables/per_source_fpr.tex": "82c0c3c262f6cd919e7940bc32943c360f3d2f5d362360f2521852170fc1ab85",
+      "evaluation/v2/results/tables/table2.tex": "dfa9ca168630b3bbb3a70020d327c7ef79b2eeb2fcb420d3cafde63d83d7d4e4",
+      "evaluation/v2/results/tables/table4.tex": "ea43580f456054c5cb13116d6b755fcbd1e9dc865a9354e3b8691e9351294048",
+      "report/IEEEtran.bst": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+      "report/IEEEtran.cls": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+      "report/build_submission.sh": "2e0127af68b918ddc0f8bc5d44c45a4861dd0e20986dbff49bd491c2216ef726",
+      "report/extended.tex": "09497ad6e5ce04d8abc5157247f471e12b461d9a34336845bd1792c0b3512a37",
+      "report/generated/audit_v1.tex": "8a5a44ba3798c6cc70ffb3dbcee3a135f49b8a55b85a48d74b2fcddedb0e8c0f",
+      "report/generated/error_cases.tex": "34e1dfc322eb6d3dc8383322979a8d45b92e8fa0affec7220b4cb08e4402ea1c",
+      "report/generated/hard_compact.tex": "619442d45e76968d8787baebf02303914b7c2fbaf5ff7bc7ec8d8c3cc3daaf90",
+      "report/generated/metrics.tex": "3614dbc0305ded4c04f18f30bac3e9ececff7273640448bc1888726af7bf5ac2",
+      "report/generated/probes.tex": "21090ef2391705424ed16ae30645709b199f5ee26549b5e9c00629da0cc2b9bf",
+      "report/generated/protocols_compact.tex": "146de375668e0c7078fe66bd567d7c4016f8f5b2289c37c2ab1c80ad96dd9efc",
+      "report/generated/protocols_full.tex": "224be912ec71e5ac39644db08e63acb2ed321308508059354c11846fd52a5674",
+      "report/generated/reproduction.tex": "95b3d8a7eb7977940dfe798fc6add5a597c7f073bdcf40f87c5c635e8ebb7dce",
+      "report/generated/significance.tex": "309567a43df3b1070c09e4c1159e5158ba4fcc6d96272d643653f726e9e0e590",
+      "report/generated/verdict.tex": "2add31483fd5360f35f8eee401e62cf9d233119d28f8a93dda3b87355868e31e",
+      "report/main.tex": "ca984b8264b612bbc291a0e32b8cd9bb448cf64d49f8118394f113730a536a83",
+      "report/refs.bib": "4b7c43301f80e4c8cf56bc32a4e221b1102004605abbe4f6558c21c88a055e96",
+      "report/sections/abstract.tex": "44950bda4bfb562973dd1835cbb152a3a034e5453ea8907061d840b28f5465ec",
+      "report/sections/appendix.tex": "2533864e50ebe156539299f59fd1f4aef5d6320c2848bff69ed16025f8ba5d68",
+      "report/sections/background.tex": "bf3dfa25ca7ae9e24d91b5a510937a552c479a09187910d84528f1238e6bfd53",
+      "report/sections/conclusion.tex": "916bea535f4c659d3953ee9e3bd7d4ad632f73423798b0d5da23ca49c0fca478",
+      "report/sections/constructs.tex": "5adccdd758f8b9ca24a3a8f7780af8c1838cd3fdab940b8661c65918d0dbf68d",
+      "report/sections/dataset.tex": "084f4e1063953d3b36bc390bff9724c2c823f8018cacdd0458fbf41552e58e2e",
+      "report/sections/discussion.tex": "ecce7cd735b75e407027e0785b61a95c39a8d66d23d4423bc0d23f00c1adb961",
+      "report/sections/ethics.tex": "c51ac26de6cd41046d90339c76ea4f697f55ae7d5a035eb7351069449f1c2fc4",
+      "report/sections/intro.tex": "e135bf101da9e8a0fc10832543dd5b565832faa0c51ebf76a86970205622d7ac",
+      "report/sections/method.tex": "05e738e9f73cd12464501ced417d58ee1d43b4c78a81ec1178cbc1db9ad4e08e",
+      "report/sections/results.tex": "ac398a9a8c880f01715c21a29369b7843b01054f95632c24cd9f392acde8295a",
+      "report/sections/setup.tex": "5aebca2c9dae52e976caf7064603ca91e39b9c5fdb597d33be5685599fcc4120",
+      "report/sections/summary_findings.tex": "7a30f1246fb3178aa7d9124156f5647d75de203a3a1936f7cb9e3072c03bf0d9",
+      "report/short/body.tex": "b1f2149bc84b9b4413743c039f92a0915043fdf149c8a833e68211e620a6665b",
+      "report/slides.tex": "b71c02ea391ccf9c8873c507babab5bffaf8c11c82d6117505fff6aaccf7f01a",
+      "results/tables/construct_cases.tex": "436fabccf4694f02d582ac4d81f65abdca404d09854448b54b6e9d49fdcc1699"
   },
   "cpu_demo": {
     "status": "passed",

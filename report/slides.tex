@@ -170,8 +170,8 @@ The variants share graph edges, leaving the contribution of topology unresolved.
 \end{frame}
 
 \begin{frame}{Legitimate code and a matched intervention}
-The demo GAT flags \result{demo_probes_flagged}/12 original benign scripts; LR flags \result{lr_probes_flagged}/12.
-These are stress cases, not a representative server sample.
+At threshold 0.5, GAT flags \result{demo_probes_flagged}/\result{benign_probe_count} benign probes and TF-IDF+LR
+flags \result{lr_probes_flagged}/\result{benign_probe_count}. Docker replay reproduced every verdict.
 \medskip
 
 Add \result{hard_train} files from five benign applications; test on different projects and matched IDs.
@@ -191,11 +191,11 @@ Novel-webshell recall & \result{hard_gat_base_novel_recall} & \result{hard_gat_a
 
 \begin{frame}{What the study does and does not establish}
 \begin{itemize}
-\item Graph collisions expose information loss in this implementation, not unknown authors' code.
-\item Few projects, correlated public variants and uncertain source labels limit generalisation.
-\item The v1 audit scored \result{audit_decisions} verdicts on \result{audit_files} files. Pairwise Cohen's
-$\kappa$ was \result{audit_kappa}, and \result{audit_source_disagreements} verdict pairs differed from the source label.
-\item No industrial-server deployment, dynamic taint proof or general deobfuscation result.
+\item The false positives include a benign view with an unresolved call. The false negatives include a database
+helper and an empty graph after parsing.
+\item Encoded-looking strings and dynamic calls give partial evidence. See the extended error analysis for counts.
+\item The v1 audit scored \result{audit_decisions} verdicts on \result{audit_files} files. All pairs agreed on
+50/50 shared files ($\kappa=\result{audit_kappa}$). The consensus differs from \result{audit_source_disagreements} source labels.
 \end{itemize}
 \begin{block}{Static handling}
 Samples are read/parsed, never executed or served. Raw sources and graph code fragments remain outside Git.

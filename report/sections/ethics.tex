@@ -10,21 +10,13 @@ The source lock and data card record upstream licences where available. The fetc
 upstream notices. Any sample archive prepared for grading is private and includes a SHA-256 checksum.
 
 \paragraph{Evidence and reproduction}
-\texttt{scripts/reproduce.sh} builds isolated v2 inputs, verifies source bytes, prepares graphs/splits, trains the
-planned configurations and validates the resulting inventory. \texttt{src/run\_metadata.py} checks CUDA and records
-runtime/package/extension versions, image ID and source hashes. Seeds and the actual retained predictions are
-provided; parallel Gensim training and CUDA scatter operations can still vary numerically.
-The runtime coordinator overlaps independent groups and keeps shared embedding-cache writes in one group.
-No model settings or seeds are reduced to fit resources.
+\texttt{scripts/reproduce.sh} verifies sources, prepares graphs and splits, and runs the full v2 inventory.
+\texttt{src/run\_metadata.py} records CUDA, runtime versions, image ID and source hashes. The released runs
+retain seeds and predictions. Parallel Gensim training and CUDA scatter operations can vary numerically.
 
 The published snapshot under \texttt{evaluation/v2/} has \result{checked_runs} checked runs and
-\result{checked_splits} splits. \texttt{src/check\_evaluation.py} verifies exact configurations, test IDs, labels,
-full-precision probabilities, confusion counts and metrics, then seals the evidence with SHA-256. Its
-\texttt{--verify-seal} mode needs only standard-library Python. The historical v1 seal remains separate.
-\texttt{report/render\_metrics.py} checks the v2 seal and reads the scored v1 audit summary before generating manuscript numbers and tables.
-\texttt{scripts/build\_report.sh} runs LaTeX/BibTeX and checks rendered text bounds, references, caption order and
-main-report column balance; visual inspection complements these checks.
-
-Saved-prediction analysis and report rendering require no GPU or raw malware. Rebuilding extraction statistics
-and the corpus requires the pinned raw sources. The measured parsing/model times describe this bounded runtime;
-we make no industrial-server throughput or deployment-effectiveness claim.
+\result{checked_splits} splits. \texttt{src/check\_evaluation.py} verifies configurations, test IDs, labels,
+scores and metrics, then seals the evidence with SHA-256. \texttt{report/render\_metrics.py} checks that seal
+and reads the historical v1 audit before generating manuscript values. \texttt{report/build\_submission.sh}
+compiles the three PDFs and checks layout and references. Saved-prediction analysis and rendering use CPU and
+retained metadata. Rebuilding the corpus and extraction statistics uses the pinned raw sources.

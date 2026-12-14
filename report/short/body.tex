@@ -238,14 +238,13 @@ code and recovered attribution is not a verified family label.
 \end{figure*}
 
 \paragraph{Legitimate standalone code}
-The separately trained demo GAT flags \result{demo_probes_flagged} of 12 original benign scripts;
-TF-IDF+LR flags \result{lr_probes_flagged}. \Cref{tab:probe} includes ordinary forms, database access,
-uploads, templates and a legitimate command feature with an escaped argument.
-These are controlled counterexamples to transferring framework-corpus scores directly to small applications,
-rather than a representative estimate of server FPR. Scores are not calibrated for arbitrary new source populations.
+At threshold 0.5, the demo GAT flags \result{demo_probes_flagged}/\result{benign_probe_count} benign
+probes and TF-IDF+LR flags \result{lr_probes_flagged}/\result{benign_probe_count}. The final Docker replay
+reproduced each model's verdicts. The small scripts in \Cref{tab:probe} stress confusable functionality and
+source style. Deployment FPR requires a representative benign population.
 
 \begin{table}[!t]\centering\scriptsize
-\caption{Demo scores for 12 benign probes from models trained on the grouped split (seed 0).
+\caption{Demo scores for \result{benign_probe_count} benign probes using the grouped split (seed 0).
 Bold values indicate flagged files.}\label{tab:probe}
 \setlength{\tabcolsep}{3pt}
 \begin{fittable}\input{generated/probes.tex}\end{fittable}
@@ -278,10 +277,12 @@ Complete confidence intervals and project breakdowns appear in the extended repo
 \end{table}
 
 \paragraph{Error interpretation}
-We tag prediction errors using graph extraction outcomes, dynamic calls, long literals that resemble encoded
-data, request-input indicators and API risk levels. The tags can overlap, and the same file can contribute
-errors in several runs. The 22 fixtures show how variable normalisation, namespace flattening and exception
-handling can erase distinctions between source files.
+A benign Laravel test fixture is flagged with one unresolved call node. A source-labelled webshell database
+helper and a legacy sample with an empty ICFG are missed. In the clean split,
+\result{clean_gat_fn_encoded}/\result{clean_gat_fn} false-negative events show encoded-looking strings and
+\result{clean_gat_fn_dynamic}/\result{clean_gat_fn} show a variable call pattern without a flagged API.
+These overlapping tags describe static evidence. The extended report distinguishes the observed cases from
+extractor failures and graph truncation.
 
 \section{Discussion and reproducibility}\label{sec:discussion}
 High F1 shows that the models can distinguish files by their source labels in this corpus. The extractor
@@ -293,7 +294,7 @@ Five seeds give the exploratory tests limited statistical power. The feature abl
 each variant, leaving the contribution of topology unresolved.
 
 The historical v1 audit scored \result{audit_decisions} submitted verdicts on \result{audit_files} files.
-Pairwise Cohen's $\kappa$ was \result{audit_kappa}. The submitted verdicts differed from source labels on
+Each pair agreed on all 50 shared files, giving Cohen's $\kappa = \result{audit_kappa}$. The consensus differed from source labels on
 \result{audit_source_disagreements} files across the sampled strata. The extended report gives the stratum
 counts and intervals. V2 metrics use source labels.
 
