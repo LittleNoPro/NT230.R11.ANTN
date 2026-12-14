@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "at_utc": "2026-12-14T04:45:19+00:00",
+  "at_utc": "2026-12-14T04:54:07+00:00",
   "initial_validation_at_utc": "2026-11-19T05:25:27.427128+00:00",
   "scope": "Corrected v2 evidence integrity and submission metrics, Docker probe replay, independently rescored historical v1 audit sheets, and final PDF checks",
   "v2": {
@@ -11,7 +11,9 @@
     "cuda_gnn_runs": 156,
     "baseline_runs": 190,
     "evaluated_core_files_matched": 71,
-    "local_full_validation": "passed: 346 runs, 40 splits, present private demo files"
+    "local_full_validation": "passed: 346 runs, 40 splits, present private demo files",
+    "local_full_validation_at_utc": "2026-12-14T04:53:31.135154+00:00",
+    "local_full_validation_scope": "Full validator rerun on an isolated copy of the published v2 evidence, with the local private demo files available"
   },
   "historical": {
     "checked_runs": 346,
@@ -26,7 +28,7 @@
   "reports": {
     "report/main.pdf": {
       "pages": 6,
-      "sha256": "310c2b118ea46d7217f0b263a00509961f9beb815990689e37de564cad37dbf7",
+      "sha256": "23045d271a3c432bb2827df589e80dd3e4c0e60abf67f51fb9a9213bd357bffb",
       "captions_before_references": true,
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false,
@@ -34,25 +36,26 @@
     },
     "report/extended.pdf": {
       "pages": 15,
-      "sha256": "b3df9346744a40a608d1399383619a0acd9952c330d423e41830df913340b4d0",
+      "sha256": "53e80c8fafb6492967154b8041babf360ddc658d047c37d9a88e219ccc44497a",
       "captions_before_references": true,
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false
     },
     "report/slides.pdf": {
       "pages": 12,
-      "sha256": "52c326007bcbf5684b25c79437ae40cb4613f20093ec2dcc2976e6276cb0a752",
+      "sha256": "39770887e896ae2c08eeb6259df266ecb7afa4fc227c5f7f5f0a07247d4dea3b",
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false
     }
   },
   "visual_review": {
     "status": "passed",
-    "method": "Reviewed all rendered pages and frames, inspected the reflowed final bibliography and appendix, and checked key metrics and audit counts in extracted text",
+    "method": "Opened the figures, tables, references and slide layout in the freshly rendered PDFs. All pages and frames matched the previous reviewed render pixel for pixel.",
+    "pixel_matching_pages_and_frames": 33,
     "reviewed_pdf_sha256": {
-      "report/main.pdf": "310c2b118ea46d7217f0b263a00509961f9beb815990689e37de564cad37dbf7",
-      "report/extended.pdf": "b3df9346744a40a608d1399383619a0acd9952c330d423e41830df913340b4d0",
-      "report/slides.pdf": "52c326007bcbf5684b25c79437ae40cb4613f20093ec2dcc2976e6276cb0a752"
+      "report/main.pdf": "23045d271a3c432bb2827df589e80dd3e4c0e60abf67f51fb9a9213bd357bffb",
+      "report/extended.pdf": "53e80c8fafb6492967154b8041babf360ddc658d047c37d9a88e219ccc44497a",
+      "report/slides.pdf": "39770887e896ae2c08eeb6259df266ecb7afa4fc227c5f7f5f0a07247d4dea3b"
     }
   },
   "previous_visual_review": {

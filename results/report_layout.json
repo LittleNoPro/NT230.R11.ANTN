@@ -3,7 +3,7 @@
   "reports": {
     "report/main.pdf": {
       "pages": 6,
-      "sha256": "310c2b118ea46d7217f0b263a00509961f9beb815990689e37de564cad37dbf7",
+      "sha256": "23045d271a3c432bb2827df589e80dd3e4c0e60abf67f51fb9a9213bd357bffb",
       "captions_before_references": true,
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false,
@@ -11,7 +11,7 @@
     },
     "report/extended.pdf": {
       "pages": 15,
-      "sha256": "b3df9346744a40a608d1399383619a0acd9952c330d423e41830df913340b4d0",
+      "sha256": "53e80c8fafb6492967154b8041babf360ddc658d047c37d9a88e219ccc44497a",
       "captions_before_references": true,
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false

@@ -118,7 +118,8 @@ extractor artifact cannot estimate detection accuracy or replace human label rev
 - Text baselines read at most 100,000 bytes and use hashed 1–2-grams. Graph text is truncated and normalized;
   pruning, undirected model edges and flattened exceptions lose information.
 - Corpus priors differ from rare-webshell deployment. Public variants are correlated; projects are few. Precision
-  cannot transfer unchanged to a live server. Human label verification remains pending.
+  cannot transfer unchanged to a live server. The completed human audit covers the historical v1 sample of
+  150 files. The v2 evaluation uses source-level proxy labels.
 
 ## Distribution
 
