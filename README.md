@@ -50,7 +50,7 @@ Five seeds, mean ± 95% seed interval unless shown as means. These are static co
 - Classifier metrics use source-level proxy labels. In the historical v1 audit, Cohen’s κ was 1.00 for all three reviewer pairs.
   The submitted verdicts differed from the source label for 3/25 sampled GAT false negatives and 1/50 randomly sampled
   source-labelled webshells. The other three strata had 0/25 each. These counts describe the sampled v1 strata.
-  [Audit protocol and results](docs/AUDIT_PROTOCOL.md)
+  [Human labels by audit ID](data/audit/human_labels.csv) · [Audit protocol and results](docs/AUDIT_PROTOCOL.md)
 - Test-ROC alarm budgets are optimistic oracle bounds. Seed intervals and collection holdouts do not establish
   future-family or industrial-server effectiveness. No malware is executed or deployed.
 

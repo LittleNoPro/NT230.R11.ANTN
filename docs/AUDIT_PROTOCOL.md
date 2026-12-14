@@ -11,7 +11,9 @@ source-labelled webshells, and 0/25 in each remaining stratum. The [scored resul
 give counts and Wilson intervals by stratum. Interpret the agreement as a property of the submitted sheets.
 Blinding and reviewer independence are procedural assumptions. The counts apply to these v1 strata, and the
 classifier metrics in v2 continue to use their source labels.
-The sheets in this checkout are blank templates. The published audit summary contains aggregate results.
+The [human labels](../data/audit/human_labels.csv) give the consensus verdict for each historical v1 audit ID.
+The reviewer sheets in this checkout are blank templates. Each published label represents two matching
+submitted verdicts.
 
 An automated assistant must not fill named reviewers' sheets or present automated labels as independent human
 decisions. `sample` refuses to overwrite existing sheets. `score` rejects incomplete sheets before opening the key.
