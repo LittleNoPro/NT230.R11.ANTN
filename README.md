@@ -9,7 +9,7 @@ retained predictions, uncertainty/error analysis, and an original 22-file benign
 The authors' implementation and exact corpus were unavailable for this reconstruction.
 
 <!-- EVALUATION_STATUS -->
-The corrected v2 evaluation is complete: **346 runs and 40 splits passed validation**, with 416 sealed artifacts. All 13 regression tests passed in the measured GPU image. Both PDFs passed build/layout checks (main 6 pages; extended 15 pages; presentation 12 slides). All report pages and slides passed rendered-image review; concept-map overlap and slide-table flow were corrected. The independent human label audit remains pending and is disclosed.
+The corrected v2 evaluation is complete. **346 runs and 40 splits passed validation**, with 416 sealed artifacts. All 13 regression tests passed in the measured GPU image. The scoring script processed all 300 submitted verdicts for the 150-file historical v1 audit.
 <!-- /EVALUATION_STATUS -->
 
 Reports: [main PDF](report/main.pdf), [extended PDF](report/extended.pdf), [12-slide presentation](report/slides.pdf).
@@ -47,8 +47,10 @@ Five seeds, mean ± 95% seed interval unless shown as means. These are static co
 - V2 lexical hashes preserve strings/comments; all eligible LSH bucket pairs and lexical equivalences share one
   union-find. LSH remains approximate. Auxiliary benign files have exact/token deduplication, without the main
   track's near-duplicate clustering.
-- Labels are source-level proxies. The original 150 blinded audit copies are restored, but **all 300 independent
-  human decisions remain pending**. No agreement or label-error prevalence is claimed.
+- Classifier metrics use source-level proxy labels. In the historical v1 audit, Cohen’s κ was 1.00 for all three reviewer pairs.
+  The submitted verdicts differed from the source label for 3/25 sampled GAT false negatives and 1/50 randomly sampled
+  source-labelled webshells. The other three strata had 0/25 each. These counts describe the sampled v1 strata.
+  [Audit protocol and results](docs/AUDIT_PROTOCOL.md)
 - Test-ROC alarm budgets are optimistic oracle bounds. Seed intervals and collection holdouts do not establish
   future-family or industrial-server effectiveness. No malware is executed or deployed.
 
@@ -86,13 +88,14 @@ matched base/aug test membership. Its scope limitations are retained in evaluati
 
 ## Rebuild the reports
 
-After the v2 evidence check passes, generate values and build both PDFs:
+After the v2 evidence check passes, generate values and build the reports and slides:
 
     python3 report/render_metrics.py --evidence evaluation/v2
     bash scripts/build_report.sh
+    (cd report && pdflatex -interaction=nonstopmode -halt-on-error slides && pdflatex -interaction=nonstopmode -halt-on-error slides)
 
-This requires TeX Live with IEEEtran/BibTeX and Poppler. Metric/table generation uses standard-library Python;
-it requires neither raw samples nor a GPU. The build checks unresolved warnings, captions before references,
+This requires TeX Live with IEEEtran/BibTeX, Beamer and Poppler. Metric and table generation uses standard-library Python,
+the sealed v2 evidence and `results/label_audit.json`. The report build checks unresolved warnings, captions before references,
 page bounds and balanced final main-report columns. Visual review complements these checks.
 
 To recompute analyses from saved predictions, use Python 3.11 with the pinned NumPy/pandas/SciPy/matplotlib/
@@ -199,5 +202,4 @@ The data card describes licenses, labels, splits and limits.
 | Evaluation | Five main seeds, three sweep seeds, source/cluster controls and matched baselines |
 | Deployment scope | Offline static corpora only; no industrial-server deployment or runtime taint claim |
 
-The reports distinguish reconstructed results, added experiments and claims not established by the evidence.
-Independent human label review remains separate and pending; see AUDIT_PROTOCOL.md.
+The reports distinguish reconstructed results, added experiments and the scope of the evidence.

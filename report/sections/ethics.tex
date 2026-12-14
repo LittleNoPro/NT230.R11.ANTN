@@ -21,7 +21,7 @@ The published snapshot under \texttt{evaluation/v2/} has \result{checked_runs} c
 \result{checked_splits} splits. \texttt{src/check\_evaluation.py} verifies exact configurations, test IDs, labels,
 full-precision probabilities, confusion counts and metrics, then seals the evidence with SHA-256. Its
 \texttt{--verify-seal} mode needs only standard-library Python. The historical v1 seal remains separate.
-\texttt{report/render\_metrics.py} checks the v2 seal before generating manuscript numbers and tables.
+\texttt{report/render\_metrics.py} checks the v2 seal and reads the scored v1 audit summary before generating manuscript numbers and tables.
 \texttt{scripts/build\_report.sh} runs LaTeX/BibTeX and checks rendered text bounds, references, caption order and
 main-report column balance; visual inspection complements these checks.
 

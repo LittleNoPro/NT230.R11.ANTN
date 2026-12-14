@@ -1,4 +1,4 @@
-"""Generate report numbers and compact tables from a verified v2 evidence directory.
+"""Generate report numbers and tables from sealed v2 evidence and scored v1 audit results.
 
 Run from anywhere: python report/render_metrics.py --evidence evaluation/v2
 Uses the standard library; no samples, GPU or training packages are needed.
@@ -77,6 +77,24 @@ def generate(evidence):
     number("checked_splits", check["checked_splits"])
     number("main_samples", len(kept))
     number("sources", 24)
+    audit = read(ROOT / "results/label_audit.json")
+    strata, pairs = audit["strata"], audit["pairs"]
+    number("audit_files", sum(item["n"] for item in strata.values()))
+    number("audit_decisions", 2 * sum(pair["n"] for pair in pairs.values()))
+    number("audit_source_disagreements", sum(item["label_wrong"] for item in strata.values()))
+    kappas = [pair["kappa"] for pair in pairs.values()]
+    values["audit_kappa"] = f"{min(kappas):.2f}"
+    if min(kappas) != max(kappas):
+        values["audit_kappa"] += f"--{max(kappas):.2f}"
+    audit_strata = {"fn": "GAT false negatives", "fp": "GAT false positives", "risky": "Risky benign",
+                    "ws": "Random webshells", "bn": "Random benign"}
+    audit_rows = []
+    for key, title in audit_strata.items():
+        item = strata[key]
+        wrong, decided = item["label_wrong"], item["decided"]
+        lo, hi = item["ci"]
+        rate = f"{100 * wrong / decided:.1f} [{100 * lo:.1f}, {100 * hi:.1f}]" if decided else "--"
+        audit_rows.append([title, f"{wrong}/{decided}", rate])
     for key in ("php", "gpu", "python", "torch", "cuda_runtime"):
         values[key] = latex(environment[key].splitlines()[0])
     # Reuse the original paper values without importing the analysis dependencies.
@@ -96,6 +114,7 @@ def generate(evidence):
             original = paper["PAPER_T2" if group == "table2" else "PAPER_T4"][key][4]
             records.append([name, ci(current["f1"]), f"{original:.3f}", f"{current['f1'][0]-original:+.3f}"])
     OUT.mkdir(parents=True, exist_ok=True)
+    table("audit_v1.tex", ["V1 sampling stratum", "Disagreements", r"Rate, \% [95\% CI]"], audit_rows, "lrr")
     table("reproduction.tex", ["Setting", "Ours: F1", "Paper", r"$\Delta$"], records, "lrrr")
     models = {"GlareShell GCN": "gcn", "GlareShell GAT": "gat", "TF-IDF + LR": "lr",
               "TF-IDF + XGBoost": "xgb", "Graph-stats + XGBoost": "struct", "Rule: any risky call": "rule"}
@@ -274,10 +293,11 @@ def generate(evidence):
                  "extra" if improvement["diff_aug_minus_base"][0] < 0 and improvement["p_paired_t"] < .05 else "no")],
         ["Duplicate/source control and construct study", "Corrected v2 clusters/splits; 22 original CC0 fixtures; graph limitations retained", verdict("Extended", "extra")],
         ["Industrial server effectiveness", "Static public corpora only; no deployment or runtime traces", verdict("Not evaluated", "no")],
-        ["Independent human label audit", "150 restored files; 300 unfilled decisions; no agreement/error-rate claim", verdict("Pending", "no")]
+        ["Historical v1 label audit", f"{values['audit_decisions']} decisions on {values['audit_files']} files. "
+         f"{values['audit_source_disagreements']} source-label disagreements.", verdict("V1 only", "extra")]
     ]
     content = [r"\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}Xl@{}}", r"\toprule",
-               r"Claim / item & Measured v2 evidence & Assessment \\ \midrule"]
+               r"Claim / item & Evidence & Assessment \\ \midrule"]
     content += [" & ".join(r) + r" \\" for r in records]
     content += [r"\bottomrule", r"\end{tabularx}"]
     (OUT / "verdict.tex").write_text("\n".join(content) + "\n")
@@ -320,12 +340,12 @@ def generate(evidence):
                 c["label"], f"{c['score']:.3f}", f"{c['nodes']}; " + "; ".join(c["observations"])] for c in cases]
     table("error_cases.tex", ["Case", "Source / SHA prefix", "Label proxy", "Score", "Nodes; observations"], records, "llrrl")
     (OUT / "error_cases.json").write_text(json.dumps(dict(selection="seed-0 errors selected by extractor flags and score; illustrative, not random or independently adjudicated", cases=cases), indent=2) + "\n")
-    output = ["% Generated from verified v2 evidence by report/render_metrics.py; do not edit numbers by hand.",
+    output = ["% Generated from verified v2 evidence and scored v1 audit results by report/render_metrics.py.",
               r"\providecommand{\result}[1]{\ifcsname result@#1\endcsname\csname result@#1\endcsname\else\PackageError{v2metrics}{Unknown result key: #1}{Regenerate verified v2 report values.}\fi}"]
     output += [rf"\expandafter\def\csname result@{key}\endcsname{{{value}}}" for key, value in sorted(values.items())]
     (OUT / "metrics.tex").write_text("\n".join(output) + "\n")
     (OUT / "metrics.json").write_text(json.dumps(values, indent=2) + "\n")
-    print(f"Generated {len(values)} report values and eight tables from {evidence}")
+    print(f"Generated {len(values)} report values and nine tables from {evidence} and the v1 audit")
 
 
 if __name__ == "__main__":

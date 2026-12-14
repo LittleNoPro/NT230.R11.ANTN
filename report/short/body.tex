@@ -252,7 +252,7 @@ Bold values indicate flagged files.}\label{tab:probe}
 \end{table}
 
 \begin{table*}[!t]\centering\footnotesize
-\caption{Claim assessment using v2 evidence. Green: supported within scope; blue: extended; red: not established or pending.}\label{tab:verdict}
+\caption{Assessment of the reproduced claims and added experiments.}\label{tab:verdict}
 \input{generated/verdict.tex}
 \end{table*}
 
@@ -289,12 +289,17 @@ approximates the published method and can lose information through flattening, p
 use of undirected edges. Source labels can conflate malicious intent with project style, code age, file size
 and parseability. The limited number of projects and held-out webshells constrains generalisation. The
 evaluation covers static source files and leaves adaptive attacks and runtime code generation untested.
-Five seeds give the exploratory tests limited statistical power.
+Five seeds give the exploratory tests limited statistical power. The feature ablation retains graph edges in
+each variant, leaving the contribution of topology unresolved.
 
-The blinded label audit includes 150 files and awaits 300 independent reviewer decisions. The v2 evaluation
-contains \result{checked_runs} validated runs and \result{checked_splits} splits. The checker verifies test IDs,
-labels, configurations and prediction scores, then recomputes the metrics. SHA-256 checksums record the
-published evidence. The runtime record identifies the source code and software versions used in the evaluation.
+The historical v1 audit scored \result{audit_decisions} submitted verdicts on \result{audit_files} files.
+Pairwise Cohen's $\kappa$ was \result{audit_kappa}. The submitted verdicts differed from source labels on
+\result{audit_source_disagreements} files across the sampled strata. The extended report gives the stratum
+counts and intervals. V2 metrics use source labels.
+
+The v2 checker verifies test IDs, labels, configurations and scores for \result{checked_runs} runs and
+\result{checked_splits} splits, then recomputes metrics. Checksums and the runtime record identify the evidence,
+code and software versions.
 
 Samples are parsed/read as bytes, never executed, included as PHP, served or deployed. The runtime container
 uses a disabled network and read-only samples. Raw code and derived code fragments remain outside Git.

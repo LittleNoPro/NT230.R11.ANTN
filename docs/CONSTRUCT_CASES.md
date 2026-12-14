@@ -45,4 +45,4 @@ the extractor hash and the inspection runtime; it contains no raw corpus code.
 | `c9b3fa1dada1` | A 28-byte Laravel malformed-error-view fixture becomes one unresolved risk-0 call node and is flagged | A high score can occur without a risk-list match; no causal feature attribution is claimed |
 | `4fd9cb8f4b32` | MySQL helper wrapper; 45 nodes, 62 edges, no listed risky API or direct request-read token; scored benign under a collection webshell label | Supporting code and intended use cannot be adjudicated from collection membership or a wrapper alone |
 
-Only source reading and parsing were used. The original 300 independent audit decisions remain unfilled.
+This inspection used source reading and parsing. The [scored label audit](AUDIT_PROTOCOL.md) covers its own historical v1 sample.

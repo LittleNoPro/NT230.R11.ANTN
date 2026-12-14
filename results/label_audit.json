@@ -1,0 +1,73 @@
+{
+ "pairs": {
+  "Tu-Vu": {
+   "n": 50,
+   "kappa": 1.0
+  },
+  "Tu-Duc": {
+   "n": 50,
+   "kappa": 1.0
+  },
+  "Vu-Duc": {
+   "n": 50,
+   "kappa": 1.0
+  }
+ },
+ "strata": {
+  "fn": {
+   "n": 25,
+   "decided": 25,
+   "unsure": 0,
+   "disagree": 0,
+   "label_wrong": 3,
+   "ci": [
+    0.04166741357068093,
+    0.2995619218337349
+   ]
+  },
+  "fp": {
+   "n": 25,
+   "decided": 25,
+   "unsure": 0,
+   "disagree": 0,
+   "label_wrong": 0,
+   "ci": [
+    0.0,
+    0.13319649395317873
+   ]
+  },
+  "risky": {
+   "n": 25,
+   "decided": 25,
+   "unsure": 0,
+   "disagree": 0,
+   "label_wrong": 0,
+   "ci": [
+    0.0,
+    0.13319649395317873
+   ]
+  },
+  "ws": {
+   "n": 50,
+   "decided": 50,
+   "unsure": 0,
+   "disagree": 0,
+   "label_wrong": 1,
+   "ci": [
+    0.0035391680889764604,
+    0.10495686471836953
+   ]
+  },
+  "bn": {
+   "n": 25,
+   "decided": 25,
+   "unsure": 0,
+   "disagree": 0,
+   "label_wrong": 0,
+   "ci": [
+    0.0,
+    0.13319649395317873
+   ]
+  }
+ }
+}

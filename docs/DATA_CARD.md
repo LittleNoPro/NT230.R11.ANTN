@@ -53,9 +53,9 @@ The aggregate has 2,917 candidates. MD5 matching attributes 646; 2,271 have unkn
 is not proof of earliest publication, authorship or family. Git dates are upload dates, not infection dates; shallow
 sources lack history. No temporal generalisation is claimed.
 
-The historical audit has **150 restored blinded copies and 300 unfilled human decisions**. Sheets and key are
-unchanged. No agreement or label-error rate is claimed. It remains a v1 audit, not a representative v2 audit.
-See [AUDIT_PROTOCOL.md](AUDIT_PROTOCOL.md).
+The historical v1 audit contains 300 scored verdicts for 150 files. The submitted verdicts agree on every file
+and differ from the source label on four files across two sampled strata. The v2 benchmark uses source labels.
+See [the audit protocol and stratum counts](AUDIT_PROTOCOL.md).
 
 ## Representation and duplicate control
 

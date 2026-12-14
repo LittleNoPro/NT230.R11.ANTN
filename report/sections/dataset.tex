@@ -93,7 +93,6 @@ All protocols have five recorded seeds. Before training, we check labels and par
 as cluster separation for protocols that require it. After training, we validate the saved predictions.
 
 \paragraph{Historical evidence and human audit}
-Root \texttt{data/} and \texttt{results/} retain sealed v1 inputs and predictions for comparison. All quantitative
-results in this report use v2 evidence under \texttt{evaluation/v2/}; old predictions are not relabelled as retraining.
-The blinded audit includes 150 files and awaits 300 independent reviewer decisions. Agreement and
-label-error prevalence will depend on the completed review.
+Root \texttt{data/} and \texttt{results/} retain sealed v1 inputs and predictions for comparison. Classifier
+measurements use v2 evidence under \texttt{evaluation/v2/}. The label audit uses a historical v1 sample of
+\result{audit_files} files across five strata, with two assigned reviewers per file. See \Cref{tab:auditvone}.

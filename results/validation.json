@@ -1,7 +1,8 @@
 {
   "status": "passed",
-  "at_utc": "2026-11-19T05:25:27.427128+00:00",
-  "scope": "Complete corrected v2 computational evaluation, local full validation, historical integrity, matched evaluated core source, rendered reports/slides, and CPU demo portability",
+  "at_utc": "2026-12-14T04:11:12Z",
+  "initial_validation_at_utc": "2026-11-19T05:25:27.427128+00:00",
+  "scope": "Corrected v2 evaluation, v1 evidence integrity and scored audit, evaluated source fingerprints, rebuilt manuscript and slide checks, and previously measured CPU demo portability",
   "v2": {
     "checked_runs": 346,
     "checked_splits": 40,
@@ -25,7 +26,7 @@
   "reports": {
     "report/main.pdf": {
       "pages": 6,
-      "sha256": "ae8ccd9eb2fb2d05ea00726d40dab7f88660e541539b2667892c67126361e330",
+      "sha256": "53eb3b7fcf6bc4c936db265684e44b9591d135f7123a9511f771334d39f7d6f8",
       "captions_before_references": true,
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false,
@@ -33,19 +34,28 @@
     },
     "report/extended.pdf": {
       "pages": 15,
-      "sha256": "476a475f6f370386847cc8e9b9551eb16b06b983797e1e6be39bbd1c805c1a6e",
+      "sha256": "5487074df06abc60853371f7fd6cf17c1fa33b1aaae3c229d5547b4198998931",
       "captions_before_references": true,
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false
     },
     "report/slides.pdf": {
       "pages": 12,
-      "sha256": "60815636c87c2e150985d2d80eaa0472340607f10df69ce4fa49c6f38c9a6ce4",
+      "sha256": "dd9c5853ce41d2ce99c531e45e3dac3cbb36d8929edec2df21f601def408115a",
       "text_within_page_bounds": true,
       "unresolved_typesetting_warnings": false
     }
   },
   "visual_review": {
+    "status": "passed",
+    "method": "Contact-sheet review of all rebuilt pages and frames, with rendered text checks for the audit counts and intervals",
+    "reviewed_pdf_sha256": {
+      "report/main.pdf": "53eb3b7fcf6bc4c936db265684e44b9591d135f7123a9511f771334d39f7d6f8",
+      "report/extended.pdf": "5487074df06abc60853371f7fd6cf17c1fa33b1aaae3c229d5547b4198998931",
+      "report/slides.pdf": "dd9c5853ce41d2ce99c531e45e3dac3cbb36d8929edec2df21f601def408115a"
+    }
+  },
+  "previous_visual_review": {
     "status": "passed",
     "method": "Rendered full pages and contact sheets; corrected concept maps and slide-table paragraph flow inspected separately.",
     "pages": {
@@ -109,10 +119,15 @@
     }
   },
   "human_label_audit": {
+    "corpus": "historical v1",
+    "files": 150,
     "decisions": 300,
-    "completed": 0,
-    "status": "pending",
-    "scope": "Independent human review; disclosed limitation, not automated or invented"
+    "completed": 300,
+    "status": "scored",
+    "pairwise_kappa": 1.0,
+    "source_label_disagreements": 4,
+    "record": "results/label_audit.json",
+    "scope": "Submitted verdicts on the five sampled v1 strata. Blinding and reviewer independence are procedural assumptions."
   },
   "cpu_demo": {
     "status": "passed",

@@ -58,6 +58,7 @@ The clean comparison uses GAT and the paper comparison uses the smaller GCN, so 
 comparisons can also reflect architecture. Normalisation can remove names and constants, while risk
 adds capability indicators. The controlled study demonstrates information loss but does not by itself
 predict the sign or magnitude of the empirical F1 change.
+All variants retain the same graph edges, leaving the contribution of topology unresolved.
 
 \begin{table*}[!t]\centering\footnotesize
 \caption{V2 ablation, five seeds: Table-2 GCN on \pr{} and Table-3 GAT on \cg.}\label{tab:ablation}
@@ -199,9 +200,9 @@ the representation and leave file intent and the cause of each prediction open.
 The 22 controlled fixtures provide direct representation evidence without claiming model accuracy per construct:
 different input dependencies can collide; callbacks and legitimate command capability receive risk levels;
 flattened wrappers/exceptions and closure/arrow handling change graph fidelity.
-Public webshell collections can also include ordinary helpers. The cases in \Cref{tab:errorcases} retain source/sample IDs, actual scores, graph sizes and flags; they are selected illustrations rather than prevalence estimates.
-Without the independent label audit,
-an apparent false negative cannot automatically be reclassified as label noise, and no prevalence is claimed.
+Public webshell collections can also include ordinary helpers. The cases in \Cref{tab:errorcases} illustrate
+possible errors using source/sample IDs, scores, graph sizes and flags. The review of source labels covers
+the separate v1 sample in \Cref{tab:auditvone}.
 
 \paragraph{Static inspection of the illustrative cases}
 The large legacy sample \texttt{068cde77e351} contains shell/administration text and occurrences of
@@ -219,7 +220,7 @@ and error-helper includes. This file has no direct request-read token; its graph
 no listed risky API. A collection-level webshell label can cover such supporting code. We retain that label
 and its measured false negative rather than asserting benignness from the wrapper alone.
 Safe inspection metadata is in \texttt{report/generated/corpus\_case\_review.json}; raw sources remain private.
-We selected these three cases to illustrate specific error types. The independent label review remains pending.
+We selected these three cases to illustrate specific v2 error types.
 
 \begin{table*}[!t]\centering\footnotesize
 \caption{Illustrative seed-0 GAT errors selected by recorded extractor flags and score. Labels are source proxies;

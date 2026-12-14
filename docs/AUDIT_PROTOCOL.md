@@ -1,15 +1,20 @@
 # Manual label audit protocol
 
-Goal: estimate how often the source-level labels (`webshell` = "file from a public collection",
-`benign` = "file from a framework release") are wrong, and how many of GAT's errors are really label errors.
+Goal: measure where submitted verdicts differ from the v1 source labels (`webshell` for a collection file and
+`benign` for an application file), with separate estimates for the five sampling strata below.
 
 ## Current status
 
-The original 150 blinded `.txt` copies have been restored in this workspace, and the three 100-row sheets are preserved. **All 300 reviewer decisions are pending**;
-no agreement, Cohen's kappa or label-error prevalence has been measured. The repository's label-noise discussion
-is qualitative. An automated assistant must not fill named reviewers' sheets or present an automated review as
-independent human decisions. `sample` refuses to overwrite existing sheets; `score` rejects incomplete sheets
-before opening the unblinding key. Keep the audit on the retained v1 corpus; a v2 corpus requires a separate audit.
+All **300 submitted verdicts for 150 files** were scored. Each pair shared 50 files and had Cohen’s κ = 1.00.
+The paired verdicts differed from the v1 source label for 3/25 sampled GAT false negatives, 1/50 randomly sampled
+source-labelled webshells, and 0/25 in each remaining stratum. The [scored results](../results/label_audit.json)
+give counts and Wilson intervals by stratum. Interpret the agreement as a property of the submitted sheets.
+Blinding and reviewer independence are procedural assumptions. The counts apply to these v1 strata, and the
+classifier metrics in v2 continue to use their source labels.
+The sheets in this checkout are blank templates. The published audit summary contains aggregate results.
+
+An automated assistant must not fill named reviewers' sheets or present automated labels as independent human
+decisions. `sample` refuses to overwrite existing sheets. `score` rejects incomplete sheets before opening the key.
 
 The raw copies are intentionally not in Git. After recovering the v1 corpus and checking its sample hashes,
 run `python src/label_audit.py restore` to restore the exact 150 blinded `.txt` copies without resampling or

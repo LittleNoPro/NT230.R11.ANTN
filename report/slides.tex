@@ -166,6 +166,7 @@ Full--raw paired tests: random $p=\result{p_abl_paper}$; clean $p=\result{p_abl_
 
 The architectures differ between these two comparisons. Five seeds and overlapping intervals do not establish
 equivalence or a universal component ranking.
+The variants share graph edges, leaving the contribution of topology unresolved.
 \end{frame}
 
 \begin{frame}{Legitimate code and a matched intervention}
@@ -192,7 +193,8 @@ Novel-webshell recall & \result{hard_gat_base_novel_recall} & \result{hard_gat_a
 \begin{itemize}
 \item Graph collisions expose information loss in this implementation, not unknown authors' code.
 \item Few projects, correlated public variants and uncertain source labels limit generalisation.
-\item The 150-file human audit still has 300 unfilled decisions; no agreement/error rate is invented.
+\item The v1 audit scored \result{audit_decisions} verdicts on \result{audit_files} files. Pairwise Cohen's
+$\kappa$ was \result{audit_kappa}, and \result{audit_source_disagreements} verdict pairs differed from the source label.
 \item No industrial-server deployment, dynamic taint proof or general deobfuscation result.
 \end{itemize}
 \begin{block}{Static handling}
@@ -210,7 +212,7 @@ Samples are read/parsed, never executed or served. Raw sources and graph code fr
 Corpus-level F1 measures source-label separation. Representation limits and source-shift tests determine how
 far that result can be interpreted.
 \end{block}
-Next: independent labels, broader legitimate code, calibrated thresholds and new-project evaluation.
+Next steps include reviewing v2 labels, adding projects and calibrating thresholds.
 \vfill
 \footnotesize Paper: \href{https://doi.org/10.1016/j.comnet.2024.110406}{Feng et al., GlareShell, 2024}.
 Full evidence and limitations: main/extended reports and README.
